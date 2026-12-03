@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Campus Dashboard</title>
+
+<style>
+
+/* CSS DESIGN TOKENS */
+:root {
+    --primary-color: #2563eb;
+    --bg-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --border-color: #e2e8f0;
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.4s, color 0.4s;
+}
+/* DARK MODE */
+[data-theme="dark"] {
+    --primary-color: #60a5fa;
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f8fafc;
+    --border-color: #334155;
+    --shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* HEADER */
+header {
+    background: var(--primary-color);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#themeToggle {
+    background: white;
+    color: #2563eb;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* MAIN SECTION */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+.description {
+    margin-bottom: 25px;
+}
+
+/* DASHBOARD GRID */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+/* CONTAINER QUERY */
+.card-wrapper {
+    container-type: inline-size;
+}
+
+/* CARDS */
+.card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s, background 0.3s;
+    opacity: 0;
+    animation: appear 0.8s ease forwards;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+/* CONTAINER QUERY */
+@container (max-width: 250px) {
+    .card h3 {
+        font-size: 17px;
+    }
+
+    .card p {
+        font-size: 13px;
+    }
+}
+
+/* :HAS SELECTOR */
+.card-wrapper:has(.event) .card {
+    border-top: 5px solid #2563eb;
+}
+
+.card-wrapper:has(.club) .card {
+    border-top: 5px solid #16a34a;
+}
+
+.card-wrapper:has(.announcement) .card {
+    border-top: 5px solid #f59e0b;
+}
+
+.card-wrapper:has(.service) .card {
+    border-top: 5px solid #9333ea;
+}
+
+/* ANIMATION */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .container {
+        margin: 20px auto;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .card {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <h1>🎓 Smart Campus</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#services">Services</a>
+    </nav>
+
+    <button id="themeToggle" onclick="toggleTheme()">
+        🌙 Dark Mode
+    </button>
+
+</header>
+
+<!-- MAIN DASHBOARD -->
+<main class="container" id="home">
+
+    <h2>Welcome to Smart Campus Dashboard</h2>
+
+    <p class="description">
+        Stay updated with campus events, student clubs,
+        announcements and university services.
+    </p>
+
+    <section class="dashboard">
+
+        <!-- CARD 1 -->
+        <div class="card-wrapper" id="events">
+            <article class="card">
+                <div class="event">
+                    <h3>📅 Campus Events</h3>
+                    <br>
+                    <p>Upcoming Technical Fest</p>
+                    <p>Annual Sports Meet</p>
+                    <p>Cultural Festival</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card-wrapper" id="clubs">
+            <article class="card">
+                <div class="club">
+                    <h3>👥 Student Clubs</h3>
+                    <br>
+                    <p>AI & ML Club</p>
+                    <p>Coding Club</p>
+                    <p>Photography Club</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card-wrapper">
+            <article class="card">
+                <div class="announcement">
+                    <h3>📢 Announcements</h3>
+                    <br>
+                    <p>Mid Examination Schedule</p>
+                    <p>Holiday Information</p>
+                    <p>Project Submission Notice</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="card-wrapper" id="services">
+            <article class="card">
+                <div class="service">
+                    <h3>🏫 Campus Services</h3>
+                    <br>
+                    <p>Library Services</p>
+                    <p>Hostel Information</p>
+                    <p>Transport Facilities</p>
+                </div>
+            </article>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Smart Campus Dashboard | University Portal</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+function toggleTheme() {
+
+    const body = document.body;
+
+    const button = document.getElementById("themeToggle");
+
+    if (body.getAttribute("data-theme") === "dark") {
+
+        body.removeAttribute("data-theme");
+
+        button.innerHTML = "🌙 Dark Mode";
+
+    } else {
+
+        body.setAttribute("data-theme", "dark");
+
+        button.innerHTML = "☀️ Light Mode";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
